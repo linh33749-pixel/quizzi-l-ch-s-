@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ôn tập Lịch sử 6 cuối kì 1</title>
+<meta name="claude:search" content="Trò chơi trắc nghiệm ôn tập Lịch sử lớp 6 cuối kì 1 bằng tiếng Việt. Gồm câu chọn đáp án, câu đúng sai và gợi ý tự luận, có chấm điểm và làm lại từ đầu.">
+<style>
+:root{color-scheme:light;box-sizing:border-box;--bg:#fbf5e9;--card:#fff;--ink:#2c2418;--acc:#9a4a1c;--line:#e2d3b8;--ok:#d5efd6;--no:#f8d7d3;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1b1712;--card:#27211a;--ink:#f1e8d8;--acc:#e59a62;--line:#453a2c;--ok:#1f4426;--no:#53251f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1b1712;--card:#27211a;--ink:#f1e8d8;--acc:#e59a62;--line:#453a2c;--ok:#1f4426;--no:#53251f}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:1.3rem;color:var(--acc);margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+button{display:block;width:100%;margin:8px 0;padding:12px;font:inherit;text-align:left;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;cursor:pointer}
+button.ok{background:var(--ok)}button.no{background:var(--no)}button:disabled{cursor:default;color:var(--ink)}
+.main{background:var(--acc);color:var(--card);border:0;text-align:center;font-weight:700}
+small{opacity:.75}details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
+</style>
+</head>
+<body><main><h1>🏛️ Ôn tập Lịch sử 6</h1><div id="app"></div></main>
+<script>
+// [câu hỏi, đáp án đúng, sai, sai, sai]
+const mc=[
+["Người Ai Cập cổ đại đã sáng tạo ra loại chữ viết nào?","Chữ tượng hình","Chữ hình nêm","Chữ La-tinh","Chữ Phạn"],
+["Hai tôn giáo lớn ra đời ở Ấn Độ cổ đại là:","Phật giáo và Hin-đu giáo","Phật giáo và Hồi giáo","Hin-đu giáo và Thiên Chúa giáo","Nho giáo và Đạo giáo"],
+["Hy Lạp cổ đại nằm chủ yếu ở khu vực nào?","Phía nam bán đảo Ban-căng","Bán đảo I-ta-li-a","Lưu vực sông Nin","Vùng Lưỡng Hà"],
+["UNESCO dùng hình mô phỏng mặt tiền đền Parthenon làm biểu tượng có ý nghĩa gì?","Tôn vinh giá trị tiêu biểu của di sản văn hóa nhân loại","Khẳng định sức mạnh quân sự của Hy Lạp","Đề cao một tôn giáo của người Hy Lạp","Đánh dấu nơi đặt trụ sở UNESCO"],
+["Phát minh ra giấy của người Trung Quốc cổ đại có ý nghĩa chủ yếu nào?","Thúc đẩy việc ghi chép, lưu giữ và truyền bá tri thức","Giúp xác định phương hướng khi đi biển","Làm tăng năng suất nông nghiệp","Giúp chế tạo vũ khí mạnh hơn"],
+["Hy Lạp, La Mã nằm ở Địa Trung Hải, nhiều đảo, vịnh, hải cảng. Có thể nhận xét gì?","Thuận lợi phát triển thương nghiệp đường biển và giao lưu văn hóa","Chỉ thuận lợi trồng lúa nước","Bị cô lập với bên ngoài","Kinh tế chủ yếu là chăn nuôi du mục"],
+["Một thành tựu toán học tiêu biểu của người Ấn Độ cổ đại là:","Sáng tạo ra chữ số 0","Hệ đếm lấy 60 làm cơ sở","Định lí Pi-ta-go","Chữ số La Mã"],
+["Đứng đầu bốn đẳng cấp ở Ấn Độ cổ đại là:","Bra-man (tăng lữ)","Ksa-tri-a (quý tộc, chiến binh)","Va-si-a","Su-đra"],
+["Đẳng cấp Va-si-a chủ yếu gồm những người làm nghề gì?","Nông dân, thương nhân, thợ thủ công","Tăng lữ","Vua chúa, chiến binh","Người có địa vị thấp kém, phục dịch"],
+["Nhà nước thành bang ở Hy Lạp cổ đại còn được gọi là:","Thị quốc","Đế chế","Công xã","Phong kiến"]];
+// [đoạn tư liệu, [ý, đúng?]...]
+const tf=[
+["Kheops là kim tự tháp lớn nhất Ai Cập, từng bị tàn phá, hư hỏng. Đây là lăng mộ của Pharaoh, phản ánh trí tuệ con người cổ đại và khơi gợi cảm hứng sáng tạo.",["Kheops lớn nhất Ai Cập, còn nguyên vẹn đến nay.",0],["Tri thức toán học là một cơ sở giúp xây dựng kim tự tháp Kheops.",1],["Kheops khác các kim tự tháp khác ở chỗ là lăng mộ của vua.",0],["Kim tự tháp vừa là đối tượng nghiên cứu, vừa là nguồn cảm hứng sáng tạo.",1]],
+["Thương nghiệp hàng hải tạo nên nền kinh tế giàu mạnh cho phương Tây cổ đại. Chế độ chiếm nô phát triển cực thịnh. Văn minh Hy-La đặt nền tảng cho văn minh phương Tây.",["Nền tảng kinh tế của phương Tây cổ đại là nông nghiệp và thủ công nghiệp.",0],["Quân sự hùng mạnh là nguyên nhân chủ yếu hình thành đế chế La Mã.",0],["Chiếm nô là hình thức kinh tế phát triển cao thời cổ đại, cũng là hình thức bóc lột đầu tiên, thô bạo nhất.",1],["Văn minh Hy-La đạt trình độ cao, là cơ sở cho đời sau kế thừa, phát triển.",1]],
+["Ấn Độ cổ đại ở Nam Á, có sông Ấn và sông Hằng với đồng bằng rộng, đất màu mỡ, nước dồi dào.",["Sông Ấn và sông Hằng là hai sông lớn ở Ấn Độ.",1],["Lưu vực hai sông có đồng bằng rộng, đất màu mỡ.",1],["Tự nhiên ở lưu vực hai sông không thuận lợi cho nông nghiệp.",0],["Tự nhiên thuận lợi góp phần hình thành văn minh Ấn Độ.",1]],
+["Sông Ấn, sông Hằng cấp nước cho sinh hoạt, sản xuất; phù sa bồi đắp đồng bằng màu mỡ.",["Hai sông có vai trò quan trọng với đời sống cư dân.",1],["Phù sa góp phần tạo đồng bằng màu mỡ.",1],["Nước hai sông chỉ phục vụ giao thông, không giúp sản xuất.",0],["Tự nhiên ở lưu vực tạo thuận lợi phát triển nông nghiệp.",1]],
+["Hy Lạp, La Mã nằm ven Địa Trung Hải, nhiều bán đảo, đảo, vịnh và hải cảng.",["Hy Lạp và La Mã đều nằm ven Địa Trung Hải.",1],["Bờ biển, đảo, vịnh thuận lợi xây dựng hải cảng.",1],["Tự nhiên khiến cư dân ít có điều kiện giao thương đường biển.",0],["Biển và hải cảng góp phần phát triển văn minh.",1]],
+["Cư dân Hy Lạp, La Mã đóng thuyền, đi biển, đánh cá, buôn bán; tiếp nhận và truyền bá văn hóa.",["Biển, đảo có vai trò quan trọng với đời sống cư dân.",1],["Hải cảng thuận lợi cho buôn bán, giao lưu văn hóa.",1],["Cư dân chủ yếu sống biệt lập, không giao thương đường biển.",0],["Tự nhiên thuận lợi góp phần hình thành, phát triển văn minh.",1]]];
+const essay=[
+["13a. Tự nhiên tác động đến kinh tế Trung Quốc thế nào?","Hoàng Hà, Trường Giang bồi đắp đồng bằng phù sa, cấp nước tưới → nông nghiệp phát triển. Lũ lụt buộc người dân đắp đê, làm thủy lợi."],
+["13b. Chế độ đẳng cấp Ấn Độ là gì? Vì sao có?","Chế độ đẳng cấp Vác-na: Bra-man, Ksa-tri-a, Va-si-a, Su-đra. Do người A-ri-a đặt ra để phân biệt chủng tộc, màu da, giữ địa vị thống trị người bản địa."],
+["14. Làm hướng dẫn viên giới thiệu một thành tựu Trung Quốc","“Kính chào quý khách! Đây là Vạn Lý Trường Thành, công trình phòng thủ dài hàng nghìn km. Nó thể hiện sức lao động, trí tuệ của người Trung Quốc và nay là Di sản Thế giới.”"],
+["15. Giới thiệu một thành tựu Lưỡng Hà","Chữ hình nêm: viết trên đất sét bằng que vót nhọn, là một trong những chữ viết sớm nhất. Em ấn tượng vì nhờ đó đời sau hiểu được cuộc sống người xưa."]];
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const app=document.getElementById('app');let qs,i,score;
+function el(tag,text,cls,parent=app){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+function start(){
+ qs=mix(mc).map(([q,a,...w])=>({q,o:mix([a,...w]),a}));
+ tf.forEach(([p,...items])=>items.forEach(([s,v])=>qs.push({p,q:s,o:['Đúng','Sai'],a:v?'Đúng':'Sai'})));
+ i=score=0;show()}
+function show(){
+ app.innerHTML='';scrollTo(0,0);
+ if(i===qs.length)return end();
+ const x=qs[i];el('small',`Câu ${i+1}/${qs.length} · Đúng ${score}`);
+ const c=el('div','','card');
+ if(x.p)el('p','📜 '+x.p,'',c);
+ el('b',x.q,'',c);
+ x.o.forEach(o=>{const b=el('button',o);b.onclick=()=>{
+  const bs=[...app.querySelectorAll('button')];
+  bs.forEach(k=>{k.disabled=true;if(k.textContent===x.a)k.className='ok'});
+  if(o===x.a)score++;else b.className='no';
+  el('button',i+1<qs.length?'Câu tiếp theo →':'Xem kết quả','main').onclick=()=>{i++;show()}}});
+ el('button','↺ Làm lại từ đầu').onclick=start}
+function end(){
+ el('div',`🎉 Em đúng ${score}/${qs.length} câu (${(score/qs.length*10).toFixed(1)} điểm)`,'card');
+ el('button','↺ Làm lại từ đầu','main').onclick=start;
+ el('h1','✍️ Ôn tự luận (gợi ý trả lời)');
+ essay.forEach(([q,a])=>{const c=el('div','','card');el('b',q,'',c);const d=el('details','','',c);el('summary','Xem gợi ý','',d);el('p',a,'',d)})}
+start();
+</script>
+</body>
+</html>
